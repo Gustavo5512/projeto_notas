@@ -1,0 +1,17 @@
+# Arquivo: .gitignore
+
+# Arquivo de segredos
+.env
+
+# Ambiente virtual
+venv/
+
+# Banco de dados local
+db.sqlite3
+
+# Arquivos de cache do Python
+__pycache__/
+*.pyc
+
+# Pasta de mídias (imagens que você sobe)
+/media/

@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+
+{% block content %}
+    {% if categoria_ativa %}
+        <h2>{{ categoria_ativa.nome }}</h2>
+    {% else %}
+        <h2>Sem categorias cadastradas</h2>
+        <p>Vá em "Gerenciar Usuários" > Admin > Categorias para adicionar uma.</p>
+    {% endif %}
+    
+    {% for nota in notas %}
+        <div class="note-card">
+            <img src="{{ nota.imagem.url }}" alt="Imagem da nota">
+            <div class="note-card-content">
+                <p>{{ nota.descricao }}</p>
+                <p class="date">Adicionado em {{ nota.data_criacao|naturaltime }} por {{ nota.autor.username }}</p>
+                
+                {% if user == nota.autor or user.is_superuser %}
+                    <a href="{% url 'core:deletar_nota' nota.id %}" class="btn-delete" onclick="return confirm('Tem certeza que deseja deletar esta nota?');">Deletar Nota</a>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p>Nenhuma nota encontrada para esta categoria.</p>
+    {% endfor %}
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Notas</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f4; }
+        header { background-color: #333; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+        header nav a { color: white; text-decoration: none; padding: 10px 15px; }
+        header nav a.active { background-color: #555; }
+        header .auth-buttons a { text-decoration: none; padding: 8px 12px; border-radius: 4px; }
+        .btn-add { background-color: #4CAF50; color: white; }
+        .btn-logout { background-color: #f44336; color: white; }
+        .btn-admin { background-color: #007BFF; color: white; margin-left: 10px; }
+        .btn-login { background-color: #007BFF; color: white; }
+        .container { max-width: 900px; margin: 20px auto; padding: 20px; }
+        .note-card { background-color: white; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+        .note-card img { width: 100%; height: auto; }
+        .note-card-content { padding: 15px; }
+        .note-card-content p { margin: 0; }
+        .note-card-content .date { font-size: 0.8em; color: #777; margin-top: 5px; }
+        .btn-delete { background-color: #f44336; color: white; padding: 5px 10px; text-decoration: none; border: none; border-radius: 4px; cursor: pointer; display: inline-block; margin-top: 10px; }
+        h1, h2 { color: #333; }
+        form { background: white; padding: 20px; border-radius: 5px; }
+        form p { margin-bottom: 15px; }
+        form label { display: block; margin-bottom: 5px; font-weight: bold; }
+        form input, form select, form textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        .errorlist { color: red; list-style-type: none; padding: 0; }
+    </style>
+</head>
+<body>
+    <header>
+ <nav>
+    {% for cat in categorias %}
+        <a href="{% url 'core:view_categoria' cat.id %}" 
+           class="{% if cat == categoria_ativa %}active{% endif %}">
+           {{ cat.nome }}
+        </a>
+    {% endfor %}
+</nav>
+        ...
+<div class="auth-buttons">
+    {% if user.is_authenticated %}
+        <a href="{% url 'core:adicionar_nota' %}" class="btn-add">+ Adicionar Nota</a>
+        
+        {% if user.is_superuser %}
+            <a href="{% url 'admin:index' %}" class="btn-admin">Gerenciar Usuários</a>
+        {% endif %}
+
+        <a href="{% url 'core:logout' %}" class="btn-logout">Sair ({{ user.username }})</a>
+    {% else %}
+        <a href="{% url 'core:login' %}" class="btn-login">Login</a>
+    {% endif %}
+</div>
+...
+    </header>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>
